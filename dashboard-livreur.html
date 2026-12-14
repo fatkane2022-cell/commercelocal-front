@@ -1,0 +1,176 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Tableau de bord livreur - CommerceLocal+</title>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <!-- connexion.css pour le fond, l'en-tête, le pied de page et les boutons (commun au site) -->
+  <link rel="stylesheet" href="css/connexion.css">
+  <link rel="stylesheet" href="css/style.css">
+  <link rel="stylesheet" href="css/dashboard.css">
+</head>
+<body data-page="livreur">
+
+  <!-- taches de couleur floues qui bougent doucement derrière la page -->
+  <div class="fond-couleurs">
+    <span class="tache tache-1"></span>
+    <span class="tache tache-2"></span>
+    <span class="tache tache-3"></span>
+    <span class="tache tache-4"></span>
+  </div>
+
+  <!-- en-tête -->
+  <header class="entete">
+    <a href="index.html" class="logo">
+      <img src="images/logo.svg" alt="" onerror="this.remove()">
+      CommerceLocal+
+    </a>
+    <nav class="menu">
+      <a href="index.html">Accueil</a>
+      <a href="commerces.html">Commerces</a>
+      <a href="categories.html">Catégories</a>
+    </nav>
+    <button class="bouton-menu" type="button">☰</button>
+    <input type="search" class="recherche" placeholder="Rechercher un commerce, un produit...">
+    <div class="icones">
+      <a href="commerces.html" title="Commerces autour de moi"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 22s7-7 7-12a7 7 0 0 0-14 0c0 5 7 12 7 12z"/><circle cx="12" cy="10" r="2.5"/></svg></a>
+      <a href="panier.html" title="Mon panier" class="lien-panier"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M3 4h2l2.5 11h11L21 7H6.5"/><circle cx="9" cy="20" r="1.5"/><circle cx="18" cy="20" r="1.5"/></svg><b class="cart-count">0</b></a>
+      <a href="connexion.html" title="Mon compte"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="8" r="4"/><path d="M4 21c0-4 4-6 8-6s8 2 8 6"/></svg></a>
+    </div>
+  </header>
+
+
+  <main class="page-dashboard">
+
+    <!-- menu à gauche -->
+    <aside class="menu-gauche">
+      <div class="profil-menu">
+        <span class="avatar vert">KB</span>
+        <div><b>Karim B.</b><small>Livreur · vélo cargo</small></div>
+      </div>
+      <a href="#haut" class="lien-menu actif"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="3" width="7" height="7" rx="1"/><rect x="14" y="3" width="7" height="7" rx="1"/><rect x="3" y="14" width="7" height="7" rx="1"/><rect x="14" y="14" width="7" height="7" rx="1"/></svg><span>Tableau de bord</span></a>
+      <a href="#livraisons" class="lien-menu"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M2 6h12v10H2z"/><path d="M14 9h4l3 3v4h-7"/><circle cx="6" cy="18" r="2"/><circle cx="17" cy="18" r="2"/></svg><span>Mes livraisons</span></a>
+      <a href="#historique" class="lien-menu"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M17 6a7 7 0 1 0 0 12"/><path d="M4 10h9M4 14h9"/></svg><span>Mes gains</span></a>
+      <a href="parametres.html" class="lien-menu"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="3"/><path d="M12 2v3M12 19v3M2 12h3M19 12h3M4.9 4.9l2.1 2.1M17 17l2.1 2.1M4.9 19.1L7 17M17 7l2.1-2.1"/></svg><span>Paramètres</span></a>
+      <a href="connexion.html" class="lien-menu deconnexion"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M15 4h4v16h-4"/><path d="M10 8l-4 4 4 4M6 12h10"/></svg><span>Se déconnecter</span></a>
+    </aside>
+
+    <!-- contenu à droite -->
+    <div class="contenu-dashboard">
+      <div class="titre-dashboard" id="haut">
+        <div>
+          <h1>Tableau de bord livreur</h1>
+          <p>Bonjour Karim, voici les livraisons du quartier.</p>
+        </div>
+        <span class="statut-dispo"><span class="point"></span> Disponible</span>
+      </div>
+
+      <div class="chiffres-dashboard trois">
+        <div class="chiffre"><span>Livraisons du jour</span><strong id="nb-livraisons">5</strong><small>Terminées</small></div>
+        <div class="chiffre vert"><span>Gains du jour</span><strong id="gains">48,00 €</strong><small>4,00 € par livraison</small></div>
+        <div class="chiffre"><span>En cours</span><strong id="nb-en-cours">0</strong><small>Livraison acceptée</small></div>
+      </div>
+
+      <div class="deux-colonnes-dashboard">
+        <div>
+          <!-- livraisons à accepter -->
+          <section class="bloc-blanc" id="livraisons">
+            <div class="titre-bloc"><h2>Livraisons disponibles</h2></div>
+            <div id="liste-livraisons">
+              <div class="ligne-action">
+                <span class="icone-ronde">#1672</span>
+                <div><b>12 rue des Lilas</b><small>Boulangerie des Lilas · 17h30 · 0,8 km</small></div>
+                <div class="boutons-action"><button class="accepter">Accepter</button><button class="refuser">Ignorer</button></div>
+              </div>
+              <div class="ligne-action">
+                <span class="icone-ronde">#1673</span>
+                <div><b>8 avenue Gambetta</b><small>Primeur du Marché · 18h00 · 1,2 km</small></div>
+                <div class="boutons-action"><button class="accepter">Accepter</button><button class="refuser">Ignorer</button></div>
+              </div>
+              <div class="ligne-action">
+                <span class="icone-ronde">#1674</span>
+                <div><b>3 place du Marché</b><small>Fromagerie de la Gare · 18h30 · 1,6 km</small></div>
+                <div class="boutons-action"><button class="accepter">Accepter</button><button class="refuser">Ignorer</button></div>
+              </div>
+            </div>
+          </section>
+
+          <!-- historique -->
+          <section class="bloc-blanc" id="historique">
+            <div class="titre-bloc"><h2>Historique</h2></div>
+            <table class="tableau" id="historique-livraisons">
+              <tr><th>Date</th><th>Adresse</th><th>Créneau</th><th>Statut</th></tr>
+              <tr><td>10/10/26</td><td>5 rue Pasteur</td><td>17h00</td><td><span class="etiquette verte">Livrée</span></td></tr>
+              <tr><td>21/09/26</td><td>6 avenue Saint-Baudile</td><td>15h30</td><td><span class="etiquette verte">Livrée</span></td></tr>
+              <tr><td>20/09/26</td><td>35 rue Sonia</td><td>11h00</td><td><span class="etiquette verte">Livrée</span></td></tr>
+            </table>
+          </section>
+        </div>
+
+        <div>
+          <!-- livraison en cours -->
+          <section class="bloc-blanc">
+            <h2>Livraison en cours</h2>
+            <div id="livraison-en-cours"><p class="vide-texte">Aucune livraison en cours. Acceptez une livraison à gauche.</p></div>
+          </section>
+
+          <!-- carte du quartier -->
+          <section class="bloc-blanc sans-marge">
+            <img class="carte-livreur" src="images/carte.jpg" alt="Carte du quartier">
+          </section>
+        </div>
+      </div>
+    </div>
+
+  </main>
+
+  <!-- pied de page -->
+  <footer class="pied">
+    <div class="pied-colonnes">
+      <div class="pied-colonne">
+        <p class="pied-logo">CommerceLocal+</p>
+        <p>La marketplace des commerçants de votre quartier : un seul panier, un seul paiement, un seul créneau.</p>
+        <!-- réseaux sociaux -->
+        <div class="reseaux">
+          <a href="aide.html#contact" title="Instagram"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="3" width="18" height="18" rx="5"/><circle cx="12" cy="12" r="4"/></svg></a>
+          <a href="aide.html#contact" title="Facebook"><svg width="18" height="18" viewBox="0 0 24 24" fill="currentColor"><path d="M14 8h3V4h-3c-2.8 0-4 1.8-4 4v2H7v4h3v8h4v-8h3l1-4h-4V8.5c0-.3.2-.5.5-.5z"/></svg></a>
+          <a href="aide.html#contact" title="E-mail"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="5" width="18" height="14" rx="2"/><path d="M3 7l9 6 9-6"/></svg></a>
+        </div>
+      </div>
+      <div class="pied-colonne">
+        <p class="pied-titre">Découvrir</p>
+        <a href="index.html">Accueil</a>
+        <a href="commerces.html">Commerces</a>
+        <a href="categories.html">Catégories</a>
+      </div>
+      <div class="pied-colonne">
+        <p class="pied-titre">Mon compte</p>
+        <a href="connexion.html">Se connecter</a>
+        <a href="inscription.html">Créer un compte</a>
+        <a href="dashboard-client.html">Mon tableau de bord</a>
+      </div>
+      <div class="pied-colonne">
+        <p class="pied-titre">Espaces pro</p>
+        <a href="dashboard-commercant.html">Commerçant</a>
+        <a href="dashboard-livreur.html">Livreur</a>
+        <a href="dashboard-admin.html">Administrateur</a>
+      </div>
+      <div class="pied-colonne">
+        <p class="pied-titre">Aide</p>
+        <a href="aide.html#contact">Contact</a>
+        <a href="aide.html#faq">Questions fréquentes</a>
+        <a href="aide.html#cgu">Conditions d'utilisation</a>
+        <a href="aide.html#mentions">Mentions légales</a>
+      </div>
+    </div>
+    <p class="pied-bas">© 2026 CommerceLocal+ · Projet ECE B2 Data &amp; IA</p>
+  </footer>
+
+
+
+
+  <script src="js/script.js"></script>
+  <script src="js/dashboard.js"></script>
+</body>
+</html>
